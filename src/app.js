@@ -5,7 +5,7 @@ const app = express();
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.json({ message: "API is running" });
+  res.json({ message: "API is running", version: "v2" });
 });
 
 app.get("/health", (req, res) => {

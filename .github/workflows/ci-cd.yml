@@ -63,7 +63,3 @@ jobs:
           done
           echo "Health check failed after retries"
           exit 1
-
-      - name: Deployment skipped (secrets not configured)
-        if: env.RENDER_DEPLOY_HOOK == ''
-        run: echo "RENDER_DEPLOY_HOOK not set. Add Render + secrets to enable real deployment."

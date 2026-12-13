@@ -1,4 +1,4 @@
-# Automating the API Lifecycle: Implementing CI/CD
+# AUTOMATING the API Lifecycle: Implementing CI/CD
 
 A working API with an automated CI/CD pipeline. Whenever code is pushed to `main`,
 the pipeline automatically builds, tests, and deploys to a live environment.

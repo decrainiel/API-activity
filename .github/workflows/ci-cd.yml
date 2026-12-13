@@ -40,11 +40,20 @@ jobs:
     needs: build-and-test
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+      PROD_URL: ${{ secrets.PROD_URL }}
     steps:
       - name: Trigger Render deploy
-        run: curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+        if: env.RENDER_DEPLOY_HOOK != ''
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK"
 
       - name: Health check
+        if: env.PROD_URL != ''
         run: |
           sleep 30
-          curl -f "${{ secrets.PROD_URL }}/health"
+          curl -fsS "$PROD_URL/health"
+
+      - name: Deployment skipped (secrets not configured)
+        if: env.RENDER_DEPLOY_HOOK == ''
+        run: echo "RENDER_DEPLOY_HOOK not set. Add Render + secrets to enable real deployment."

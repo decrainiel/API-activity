@@ -75,6 +75,9 @@ Set these in **Settings -> Secrets and variables -> Actions**:
 - `RENDER_DEPLOY_HOOK` - Render Deploy Hook URL
 - `PROD_URL` - Live app URL (e.g. https://myapi.onrender.com)
 
+> If these secrets are not set, the CI stage (build + tests) still runs green
+> and the deploy step is skipped until you configure Render.
+
 ## Deliverables
 1. Working API (this project)
 2. Test Suite (`tests/items.test.js` unit + `tests/api.test.js` integration)

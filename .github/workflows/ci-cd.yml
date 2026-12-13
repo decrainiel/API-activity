@@ -51,8 +51,18 @@ jobs:
       - name: Health check
         if: env.PROD_URL != ''
         run: |
-          sleep 30
-          curl -fsS "$PROD_URL/health"
+          echo "Waiting for the deployment to become healthy..."
+          for i in $(seq 1 24); do
+            if curl -fsS "$PROD_URL/health"; then
+              echo ""
+              echo "Health check passed!"
+              exit 0
+            fi
+            echo "Attempt $i failed, retrying in 5s..."
+            sleep 5
+          done
+          echo "Health check failed after retries"
+          exit 1
 
       - name: Deployment skipped (secrets not configured)
         if: env.RENDER_DEPLOY_HOOK == ''

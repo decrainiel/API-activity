@@ -27,10 +27,13 @@ Test the health endpoint: `http://localhost:3000/health`
 ```
 .
 ├── src/
-│   ├── app.js          # Express app + routes + /health
+│   ├── app.js          # Express app, routes, /health
+│   ├── items.js        # Business logic (getAll, findById, create)
 │   └── server.js       # Starts the server
 ├── tests/
-│   └── api.test.js     # Unit + integration tests
+│   ├── items.test.js   # Unit tests (business logic)
+│   └── api.test.js     # Integration tests (HTTP endpoints)
+├── build.js            # Bundles src into dist/ (deployable artifact)
 ├── .github/workflows/
 │   └── ci-cd.yml       # CI/CD pipeline
 ├── .env.example
@@ -39,15 +42,24 @@ Test the health endpoint: `http://localhost:3000/health`
 └── README.md
 ```
 
+## Testing
+- **Unit tests** (`tests/items.test.js`): test the business logic in `src/items.js`.
+- **Integration tests** (`tests/api.test.js`): test the HTTP endpoints via Supertest.
+
+Run them all:
+```bash
+npm test
+```
+
 ## Pipeline Steps (Walkthrough)
 ```
 Push to main
   -> Checkout code
   -> Setup Node.js
   -> Install dependencies (npm ci)
-  -> Build
+  -> Build (npm run build -> dist/)
   -> Run tests  (pipeline stops if tests fail)
-  -> Upload artifact
+  -> Upload artifact (dist/)
   -> Trigger Render deploy
   -> Health check (/health returns 200)
 ```
@@ -65,7 +77,7 @@ Set these in **Settings -> Secrets and variables -> Actions**:
 
 ## Deliverables
 1. Working API (this project)
-2. Test Suite (`tests/api.test.js`)
+2. Test Suite (`tests/items.test.js` unit + `tests/api.test.js` integration)
 3. CI/CD Configuration File (`.github/workflows/ci-cd.yml`)
 4. Documentation (this `README.md`)
 5. Demonstration (push a small change and watch it deploy)
